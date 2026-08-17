@@ -65,4 +65,13 @@ It's convenient to run the proxy server in docker.
 * `docker exec wifiyou-proxy ./update`
 * 127.0.0.1:3128 is ready to use as proxy server
 * Run `docker exec wifiyou-proxy ./update` anytime to update proxy list
-* Run `docker stop wifiyou-proxy` and `docker start wifiyou-proxy` to stop/start
+* Run `docker stop wifiyou-proxy` and `docker start wifiyou-proxy` to stop/start # Inisialisasi Google GenAI Client
+self.ai_client = genai.Client()
+
+# 2. Muat naik konfigurasi sistem
+with open(config_path, "r") as f:
+  self.config = json.load(f)
+
+print(f"[{datetime.now().strftime('%H:%M:%S')}] Inisialisasi Sistem:")
+print(f" -> Projek: {self.config['systemConfig']['projectName']}")
+print(f" -> Arkitek: {self.config['systemConfig'].get('architect', 'Datuk Wan Mohd Adni')}")
